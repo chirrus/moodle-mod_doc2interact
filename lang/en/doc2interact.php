@@ -1,36 +1,83 @@
 <?php
-$string['modulename']           = 'Doc2Interact';
-$string['modulenameplural']     = 'Doc2Interact';
-$string['modulename_help']      = 'Convierte documentos en contenido educativo interactivo directamente en tu curso.';
-$string['pluginname']           = 'Doc2Interact';
-$string['pluginadministration'] = 'Administración Doc2Interact';
+// This file is part of Moodle - https://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-// Configuración admin
-$string['apikey']               = 'API Key';
-$string['apikey_desc']          = 'Ingresá tu API Key de Doc2Interact. Si no tenés una, se usará la clave de prueba con limitaciones.';
-$string['apiurl']               = 'URL de la API';
-$string['apiurl_desc']          = 'URL del servidor Doc2Interact. No modificar salvo indicación expresa.';
+/**
+ * English strings for mod_doc2interact.
+ *
+ * @package    mod_doc2interact
+ * @copyright  2026 Sergio Alejandro Pilar
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 
-// Panel docente
-$string['uploadfile']           = 'Subir documento';
-$string['uploadfile_help']      = 'Subí un PDF o DOCX. Doc2Interact generará los recursos automáticamente en este curso.';
-$string['extrainstructions']    = 'Instrucciones adicionales';
-$string['extrainstructions_help'] = 'Opcional. Podés indicar colores, fuente, logo u otras preferencias.';
-$string['contentype']           = 'Tipo de contenido';
-$string['pagina']               = 'Página web interactiva';
-$string['slides']               = 'Presentación de diapositivas';
-$string['generate']             = 'Generar contenido';
-$string['generating']           = 'Generando contenido, por favor esperá...';
+defined('MOODLE_INTERNAL') || die();
 
-// Resultados
-$string['result_html']          = 'Contenido interactivo';
-$string['result_quiz']          = 'Autoevaluación';
-$string['result_h5p']           = 'Actividad H5P';
-$string['result_gift']          = 'Banco de preguntas';
-$string['created_ok']           = 'Recursos creados exitosamente en el curso.';
-$string['created_error']        = 'Hubo un error al crear algunos recursos. Revisá el log.';
-
-// Errores
-$string['error_nofile']         = 'Debés subir un archivo PDF o DOCX.';
-$string['error_api']            = 'Error al conectar con la API de Doc2Interact.';
-$string['error_credits']        = 'Créditos agotados. Contactá a Doc2Interact para recargar.';
+$string['activityname_assign'] = '{$a} - Assignment';
+$string['activityname_forum'] = '{$a} - Forum';
+$string['activityname_gift'] = '{$a} - Question bank (GIFT)';
+$string['activityname_h5p'] = '{$a} - H5P activity';
+$string['apikey'] = 'Access key';
+$string['apikey_desc'] = 'Your institutional Doc2Interact access key. The default value is a free demo key with limited credits.';
+$string['apiurl'] = 'Service URL';
+$string['apiurl_desc'] = 'URL of the Doc2Interact service. Do not change it unless instructed to.';
+$string['backtocourse'] = 'Back to the course';
+$string['contenttitle'] = 'Content title';
+$string['created_error'] = 'These resources could not be created:';
+$string['created_ok'] = 'These resources were created in this course section:';
+$string['doc2interact:addinstance'] = 'Add a new Doc2Interact activity';
+$string['doc2interact:generate'] = 'Generate course content with Doc2Interact';
+$string['doc2interact:view'] = 'View Doc2Interact activity';
+$string['documenttext'] = 'Document text';
+$string['documenttext_placeholder'] = 'The text extracted from your document will appear here. You can also paste text directly.';
+$string['error_api'] = 'The Doc2Interact service returned an error: {$a}';
+$string['error_extract'] = 'The text could not be extracted from the file: {$a}';
+$string['error_filetype'] = 'Only PDF and DOCX files are supported.';
+$string['error_invalidresponse'] = 'The Doc2Interact service returned an invalid response.';
+$string['error_notext'] = 'Select a document or paste its text before generating content.';
+$string['eventcontentgenerated'] = 'Content generated';
+$string['extracted'] = 'Text extracted. Review it and click "Generate content".';
+$string['extracting'] = 'Extracting text from the document...';
+$string['extrainstructions'] = 'Additional instructions';
+$string['extrainstructions_help'] = 'Optional. Preferences for the generated content, for example colours, tone or focus.';
+$string['generate'] = 'Generate content';
+$string['generating'] = 'Generating content, please wait...';
+$string['generatorintro'] = 'Select a PDF or DOCX document. Doc2Interact will generate interactive content, a self-assessment, a forum, an assignment, a question bank and an H5P activity, and add them to this course section.';
+$string['gift_instructions'] = '<p>Question bank generated by Doc2Interact.</p><p><strong>How to import it into your question bank:</strong></p><ol><li>Download this file.</li><li>In this course, go to <em>More &gt; Question bank &gt; Import</em>.</li><li>Choose the <strong>GIFT</strong> format and upload the file.</li></ol>';
+$string['h5ptype'] = 'H5P activity type';
+$string['h5ptype_crucigrama'] = 'Crossword (8 key words)';
+$string['h5ptype_questionset'] = 'Question set (5 multiple choice + 5 true/false)';
+$string['h5ptype_singlechoice'] = 'Single choice set (10 quick questions)';
+$string['modulename'] = 'Doc2Interact';
+$string['modulename_help'] = 'Doc2Interact turns a PDF or DOCX document into interactive learning resources in the course: an interactive content page, a self-assessment, a discussion forum, an assignment, a question bank in GIFT format and an H5P activity. The document text is processed with AI by the external Doc2Interact service.';
+$string['modulenameplural'] = 'Doc2Interact';
+$string['noinstances'] = 'There are no Doc2Interact activities in this course.';
+$string['pagename_content'] = '{$a} - Interactive content';
+$string['pagename_quiz'] = '{$a} - Self-assessment';
+$string['pluginadministration'] = 'Doc2Interact administration';
+$string['pluginname'] = 'Doc2Interact';
+$string['privacy:metadata:doc2interact_api'] = 'To generate content, the text of the document selected by the teacher is sent to the external Doc2Interact service. No user identifiers are sent.';
+$string['privacy:metadata:doc2interact_api:accesskey'] = 'The institutional access key configured by the site administrator.';
+$string['privacy:metadata:doc2interact_api:promptextra'] = 'The optional additional instructions written by the teacher.';
+$string['privacy:metadata:doc2interact_api:textocompleto'] = 'The text extracted from the selected document.';
+$string['privacy:metadata:doc2interact_api:titulo'] = 'The title of the generated content.';
+$string['result_assign'] = 'Assignment';
+$string['result_forum'] = 'Forum';
+$string['result_gift'] = 'Question bank (GIFT file)';
+$string['result_h5p'] = 'H5P activity';
+$string['result_html'] = 'Interactive content';
+$string['result_quiz'] = 'Self-assessment';
+$string['teacheronly'] = 'This activity is a content generation tool for teachers.';
+$string['uploadfile'] = 'Document (PDF or DOCX)';
+$string['uploadfile_help'] = 'The text is extracted in your browser. The file is not uploaded to the server.';

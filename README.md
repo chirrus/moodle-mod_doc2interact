@@ -1,103 +1,81 @@
-# Doc2Interact for Moodle
+# Doc2Interact for Moodle (mod_doc2interact)
 
-> Transform documents into interactive learning content directly inside your Moodle course — powered by AI.
+![Moodle Plugin CI](https://github.com/chirrus/moodle-mod_doc2interact/actions/workflows/moodle-ci.yml/badge.svg)
 
-![Moodle](https://img.shields.io/badge/Moodle-4.0%2B-orange) ![PHP](https://img.shields.io/badge/PHP-7.4%2B-blue) ![License](https://img.shields.io/badge/license-GPL--3.0-green)
-
----
+Turn a PDF or DOCX document into a complete set of interactive learning resources inside your Moodle course, powered by AI.
 
 ## What it does
 
-Doc2Interact is a Moodle activity module that allows teachers to upload a PDF or DOCX document and automatically generate a full set of learning resources in their course — in under 45 seconds, without leaving Moodle.
+Doc2Interact is an activity module for teachers. The teacher selects a document and, in a few seconds, the plugin adds these activities to the same course section:
 
-**Resources created automatically:**
-
-| Resource | Type in Moodle |
+| Resource | Moodle activity |
 |---|---|
 | Interactive content page | Page |
-| Offline self-assessment | Page |
-| Discussion forum | Forum (Single discussion) |
-| Assignment with file submission | Assignment |
-| Question bank (MCQ + True/False) | Questions |
-| Interactive H5P activity | H5P |
+| Self-assessment | Page |
+| Discussion prompt | Forum (single simple discussion) |
+| Task with file or online text submission | Assignment |
+| Question bank (multiple choice and true/false) | File (GIFT format, ready to import) |
+| Interactive activity (question set, crossword or single choice set) | H5P activity |
 
----
+All activities are created with the standard Moodle course module API, so they behave, back up and restore like any other activity.
 
 ## How it works
 
-1. Teacher adds a **Doc2Interact** activity to their course
-2. Opens it and uploads a PDF or DOCX file
-3. Text is extracted **in the browser** — the file never leaves the teacher's device
-4. The plugin sends the text to the Doc2Interact API (powered by Gemini AI)
-5. All resources are created automatically in the same course section
-
----
+1. A teacher adds a **Doc2Interact** activity to the course. It is hidden from students by default.
+2. The teacher opens it and selects a PDF or DOCX file.
+3. The text is extracted **in the teacher's browser**. The file is never uploaded to the Moodle server.
+4. The plugin sends the text to the Doc2Interact service, which generates the content with AI.
+5. The activities are created in the same course section.
 
 ## Requirements
 
-- Moodle 4.0 or higher (tested on 4.5.4)
-- PHP 7.4+
-- cURL enabled on the server
-- Internet access (for AI processing and CDN libraries)
-
----
+- Moodle 4.1 to 4.5
+- Outgoing HTTPS access from the Moodle server to the Doc2Interact service
+- The teacher's browser loads PDF.js and Mammoth from cdnjs.cloudflare.com to read the document
 
 ## Installation
 
-1. Download the latest ZIP from the [releases page](../../releases)
-2. Go to **Site administration → Plugins → Install plugins**
-3. Upload the ZIP and select type **Activity module (mod)**
-4. Follow the installation wizard
-5. Go to **Site administration → Plugins → Activity modules → Doc2Interact**
-6. Configure the API URL and access key
-
----
+1. Download the ZIP of the latest release.
+2. Go to *Site administration > Plugins > Install plugins* and upload the ZIP.
+3. Follow the installation steps.
+4. Go to *Site administration > Plugins > Activity modules > Doc2Interact* and review the settings.
 
 ## Configuration
 
 | Setting | Description | Default |
 |---|---|---|
-| API URL | Doc2Interact server endpoint | `https://doc2interact.com` |
-| API Key | Institutional access key | `Moodle2026#!` |
+| Service URL | Doc2Interact service endpoint | `https://doc2interact.com` |
+| Access key | Institutional access key | Free demo key with limited credits |
 
-The default key allows immediate use with limited credits. For unlimited institutional use, request your own key at [doc2interact.com](https://doc2interact.com).
+Institutions can request their own access key at [doc2interact.com](https://doc2interact.com).
 
----
+## Capabilities
 
-## Permissions
-
-| Role | Can generate | Sees activity |
+| Capability | Default roles | Purpose |
 |---|---|---|
-| Admin / Manager | ✅ | ✅ |
-| Editing teacher | ✅ | ✅ |
-| Non-editing teacher | ❌ | ✅ |
-| Student | ❌ | Info message |
-
----
+| `mod/doc2interact:addinstance` | Editing teacher, Manager | Add the activity to a course |
+| `mod/doc2interact:generate` | Editing teacher, Manager | Generate content from a document |
+| `mod/doc2interact:view` | Student, Teacher, Editing teacher, Manager | Open the activity (students only see an information message) |
 
 ## Privacy
 
-- Uploaded files are **never sent to the server** — text extraction happens entirely in the teacher's browser
-- Only the extracted text is sent to the Doc2Interact API for processing
-- No student data is collected or transmitted
+- The document file never leaves the teacher's device: only the extracted text is sent.
+- The service receives the document text, the title, the optional instructions and the institutional access key. No user identifiers are sent.
+- The plugin does not store personal data. This is declared through the Moodle Privacy API.
 
----
+## External services and libraries
 
-## External dependencies
+- [Doc2Interact service](https://doc2interact.com): AI content generation.
+- [PDF.js 3.11](https://mozilla.github.io/pdf.js/) and [Mammoth 1.6](https://github.com/mwilliamson/mammoth.js): text extraction in the browser, loaded from cdnjs on demand.
 
-- [pdf.js 3.11](https://mozilla.github.io/pdf.js/) — PDF text extraction (CDN)
-- [mammoth.js 1.6](https://github.com/mwilliamson/mammoth.js) — DOCX text extraction (CDN)
-- [Doc2Interact API](https://doc2interact.com) — AI content generation
+## Development
 
----
+JavaScript sources are in `amd/src` and are compiled with Moodle's Grunt (`npx grunt amd --root=mod/doc2interact`). The CI workflow runs the Moodle code checker, PHPDoc checker, Mustache lint, Grunt, savepoint checks and validation.
 
-## About
+## Author
 
-Developed by **Sergio Pilar** — Educational Technology Specialist  
-[doc2interact.com](https://doc2interact.com) · +54 9 362 413 3409
-
----
+Sergio Alejandro Pilar · [doc2interact.com](https://doc2interact.com) · doc2interact@gmail.com
 
 ## License
 
-This plugin is licensed under the [GNU GPL v3](LICENSE).
+GNU GPL v3 or later. See [LICENSE](LICENSE).

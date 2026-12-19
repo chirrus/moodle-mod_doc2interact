@@ -1,0 +1,60 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_doc2interact/result
+
+    Result of a content generation request.
+
+    Context variables required for this template:
+    * courseurl - URL of the course page
+    * apierror - Error message when the service could not be used (optional)
+    * hascreated - Whether any activity was created
+    * created - Names of the created activities
+    * haserrors - Whether any activity could not be created
+    * errors - Names of the activities that could not be created
+
+    Example context (json):
+    {
+        "courseurl": "https://example.com/course/view.php?id=2",
+        "hascreated": true,
+        "created": ["Interactive content", "Self-assessment", "Forum"],
+        "haserrors": true,
+        "errors": ["H5P activity"]
+    }
+}}
+<div class="mod_doc2interact-result">
+    {{#apierror}}
+        <div class="alert alert-danger" role="alert">{{apierror}}</div>
+    {{/apierror}}
+    {{#hascreated}}
+        <div class="alert alert-success" role="status">
+            <p class="mb-2">{{#str}} created_ok, mod_doc2interact {{/str}}</p>
+            <ul class="mb-0">
+                {{#created}}<li>{{.}}</li>{{/created}}
+            </ul>
+        </div>
+    {{/hascreated}}
+    {{#haserrors}}
+        <div class="alert alert-warning" role="alert">
+            <p class="mb-2">{{#str}} created_error, mod_doc2interact {{/str}}</p>
+            <ul class="mb-0">
+                {{#errors}}<li>{{.}}</li>{{/errors}}
+            </ul>
+        </div>
+    {{/haserrors}}
+    <a href="{{courseurl}}" class="btn btn-primary">{{#str}} backtocourse, mod_doc2interact {{/str}}</a>
+</div>
